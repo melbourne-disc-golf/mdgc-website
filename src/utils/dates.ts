@@ -64,3 +64,17 @@ export function formatDateRange(
     return `${formatDate(startDate, format)} - ${formatDate(endDate, format)}`;
   }
 }
+
+/**
+ * Format the months a date range spans, without days, e.g. "Jul - Nov, 2026",
+ * "Jul, 2026" if it starts and ends in the same month, or
+ * "Dec, 2026 - Jan, 2027" across years.
+ */
+export function formatMonthRange(startDate: Temporal.PlainDate, endDate?: Temporal.PlainDate): string {
+  const month = (d: Temporal.PlainDate) => MONTHS_SHORT[d.month - 1];
+  if (!endDate || (endDate.year === startDate.year && endDate.month === startDate.month)) {
+    return `${month(startDate)}, ${startDate.year}`;
+  }
+  if (endDate.year === startDate.year) return `${month(startDate)} - ${month(endDate)}, ${endDate.year}`;
+  return `${month(startDate)}, ${startDate.year} - ${month(endDate)}, ${endDate.year}`;
+}

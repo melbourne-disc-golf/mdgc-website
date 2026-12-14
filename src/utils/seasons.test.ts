@@ -1,40 +1,29 @@
 import { describe, it, expect } from 'vitest';
-import { currentOrNextSeason } from './seasons';
+import { seasonSummary } from './seasons';
 
-const s1 = { slug: '2026-1', dateStart: '2026-02-01', dateEnd: '2026-06-20' };
-const s2 = { slug: '2026-2', dateStart: '2026-07-01', dateEnd: '2026-11-15' };
-const s3 = { slug: '2027-1', dateStart: '2027-02-07', dateEnd: '2027-06-27' };
-const seasons = [s3, s2, s1]; // newest first, as getSeasons() returns them
+const days = (played: number, total: number) =>
+  Array.from({ length: total }, (_, i) => ({ played: i < played }));
 
-describe('currentOrNextSeason', () => {
-  it('finds the season in progress', () => {
-    expect(currentOrNextSeason(seasons, '2026-10-23')).toEqual({ season: s2, status: 'current' });
+const dates = { dateStart: '2026-07-04', dateEnd: '2026-11-15' };
+
+describe('seasonSummary', () => {
+  it('says when the season starts, before any social days are played', () => {
+    expect(seasonSummary({ ...dates, socialDays: days(0, 15) })).toBe('Starts Sat 4 Jul');
   });
 
-  it('counts the first and last days as part of the season', () => {
-    expect(currentOrNextSeason(seasons, '2026-07-01')?.season).toBe(s2);
-    expect(currentOrNextSeason(seasons, '2026-11-15')?.season).toBe(s2);
+  it('shows progress while the season is under way', () => {
+    expect(seasonSummary({ ...dates, socialDays: days(6, 15) })).toBe(
+      'Jul - Nov, 2026 · 6 of 15 social days played'
+    );
   });
 
-  it('finds the next season, between seasons', () => {
-    expect(currentOrNextSeason(seasons, '2026-12-01')).toEqual({ season: s3, status: 'next' });
+  it('recaps the season once every social day is played', () => {
+    expect(seasonSummary({ ...dates, socialDays: days(15, 15) })).toBe(
+      'Jul - Nov, 2026 · 15 social days played'
+    );
   });
 
-  it('picks the soonest season when more than one is still to come', () => {
-    expect(currentOrNextSeason(seasons, '2026-01-01')).toEqual({ season: s1, status: 'next' });
-  });
-
-  it('finds nothing after the last season', () => {
-    expect(currentOrNextSeason(seasons, '2027-07-01')).toBeNull();
-  });
-
-  it('ignores seasons without a start date', () => {
-    const undated: { slug: string; dateStart?: string } = { slug: 'x' };
-    expect(currentOrNextSeason([undated], '2026-10-23')).toBeNull();
-  });
-
-  it('treats a season with no end date as still in progress', () => {
-    const open = { slug: 'open', dateStart: '2026-07-01' };
-    expect(currentOrNextSeason([open], '2026-12-25')).toEqual({ season: open, status: 'current' });
+  it('is empty for a season without a start date', () => {
+    expect(seasonSummary({ socialDays: days(0, 15) })).toBe('');
   });
 });

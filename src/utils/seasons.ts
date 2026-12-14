@@ -1,22 +1,25 @@
-export interface SeasonDates {
+import { Temporal } from '@js-temporal/polyfill';
+import { formatDayOfSeason, formatMonthRange } from './dates';
+
+export interface SeasonSummaryInput {
   dateStart?: string; // YYYY-MM-DD
   dateEnd?: string; // YYYY-MM-DD
+  socialDays: { played: boolean }[];
 }
 
 /**
- * The season in progress on `today` (a YYYY-MM-DD date), or failing that the
- * soonest season still to come; null if neither.
+ * A one-line summary of a season, based on how many of its social days have
+ * been played: when it starts (none yet), progress (some), or a recap (all).
  */
-export function currentOrNextSeason<T extends SeasonDates>(
-  seasons: T[],
-  today: string
-): { season: T; status: 'current' | 'next' } | null {
-  const dated = seasons.filter((s): s is T & { dateStart: string } => Boolean(s.dateStart));
-  const current = dated.find((s) => s.dateStart <= today && (!s.dateEnd || today <= s.dateEnd));
-  if (current) return { season: current, status: 'current' };
+export function seasonSummary(season: SeasonSummaryInput): string {
+  if (!season.dateStart) return '';
+  const start = Temporal.PlainDate.from(season.dateStart);
+  const total = season.socialDays.length;
+  const played = season.socialDays.filter((d) => d.played).length;
+  if (played === 0) return `Starts ${formatDayOfSeason(start, 'short')}`;
 
-  const next = dated
-    .filter((s) => s.dateStart > today)
-    .sort((a, b) => a.dateStart.localeCompare(b.dateStart))[0];
-  return next ? { season: next, status: 'next' } : null;
+  const end = season.dateEnd ? Temporal.PlainDate.from(season.dateEnd) : undefined;
+  const range = formatMonthRange(start, end);
+  if (played === total) return `${range} · ${played} social days played`;
+  return `${range} · ${played} of ${total} social days played`;
 }
