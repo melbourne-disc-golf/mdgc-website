@@ -1,5 +1,13 @@
 [
   {
+    "name": "Summer Cup @ Llewellyn Park",
+    "eventId": 109992,
+    "tier": "C",
+    "location": "Wantirna South, Victoria, Australia",
+    "startDate": "2026-12-27",
+    "endDate": "2026-12-27"
+  },
+  {
     "name": "2027 First Wave Open Warrnambool - FPO, FP50, MA1, MA3, MA50, FA60, FA2, FA4, FA40, MJ15",
     "eventId": 109320,
     "tier": "C",
@@ -38,5 +46,13 @@
     "location": "Christchurch, New Zealand",
     "startDate": "2027-02-05",
     "endDate": "2027-02-07"
+  },
+  {
+    "name": "Olinda Classic 2027",
+    "eventId": 109991,
+    "tier": "C",
+    "location": "Olinda, Victoria, Australia",
+    "startDate": "2027-03-21",
+    "endDate": "2027-03-21"
   }
 ]
