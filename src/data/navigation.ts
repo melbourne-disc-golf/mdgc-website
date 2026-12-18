@@ -70,7 +70,7 @@ export async function getNavItems(featuredCoursesOnly: boolean = false): Promise
         { title: 'Social Days', href: '/events/social', description: 'our regular meetups', icon: 'heroicons:heart' },
         { title: 'Tournaments', href: '/events/tournaments', description: 'compete!', icon: 'heroicons:trophy' },
         // { title: 'Child safety', href: '/events/child-safety', description: 'keeping young players safe', icon: 'heroicons:shield-check' },
-        // { title: 'Summer Cup', href: '/events/summer-cup', description: 'tournament series', icon: 'heroicons:sun' }
+        { title: 'Summer Cup', href: '/events/summer-cup', description: 'tournament series', icon: 'heroicons:sun' }
       ]
     },
     {
