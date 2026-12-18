@@ -115,6 +115,7 @@ function getEventSourceClass(event: CalendarEvent): string {
         </div>
       </div>
     ))}
+    <p class="no-events hidden">No events scheduled at the moment. Check back soon!</p>
   </div>
 )}
 
@@ -364,11 +365,17 @@ function getEventSourceClass(event: CalendarEvent): string {
     });
 
     // Hide month groups with no visible events
+    let anyVisible = false;
     calendar.querySelectorAll('.month-group').forEach((group) => {
       const visibleEvents = group.querySelectorAll('.event-row:not(.hidden)');
       if (visibleEvents.length === 0) {
         group.classList.add('hidden');
+      } else {
+        anyVisible = true;
       }
     });
+
+    calendar.querySelector('.no-events')?.classList.toggle('hidden', anyVisible);
+    calendar.closest('.event-calendar-toggle')?.classList.toggle('calendar-empty', !anyVisible);
   });
 </script>

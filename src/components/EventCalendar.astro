@@ -187,6 +187,16 @@ const hasExternalEvents = events.some((e) => e.source === 'external');
   .calendar-view.active {
     display: block;
   }
+
+  /* Set by EventCalendarList when no events fall in the date range. */
+  .event-calendar-toggle.calendar-empty .calendar-controls,
+  .event-calendar-toggle.calendar-empty .calendar-view[data-view="grid"] {
+    display: none;
+  }
+
+  .event-calendar-toggle.calendar-empty .calendar-view[data-view="list"] {
+    display: block;
+  }
 </style>
 
 <script>
