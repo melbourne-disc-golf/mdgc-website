@@ -8,6 +8,14 @@
     "endDate": "2026-12-27"
   },
   {
+    "name": "Summer Cup Hot Start - 2027",
+    "eventId": 110197,
+    "tier": "C",
+    "location": "Clarinda, Victoria, Australia",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-01"
+  },
+  {
     "name": "2027 First Wave Open Warrnambool - FPO, FP50, MA1, MA3, MA50, FA60, FA2, FA4, FA40, MJ15",
     "eventId": 109320,
     "tier": "C",
