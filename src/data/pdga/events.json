@@ -1,13 +1,5 @@
 [
   {
-    "name": "Summer Cup @ Llewellyn Park",
-    "eventId": 109992,
-    "tier": "C",
-    "location": "Wantirna South, Victoria, Australia",
-    "startDate": "2026-12-27",
-    "endDate": "2026-12-27"
-  },
-  {
     "name": "Summer Cup Hot Start - 2027",
     "eventId": 110197,
     "tier": "C",
@@ -53,6 +45,22 @@
     "tier": "A",
     "location": "Christchurch, New Zealand",
     "startDate": "2027-02-05",
+    "endDate": "2027-02-07"
+  },
+  {
+    "name": "Ruffey Rumble 2027 - MPO, FPO, MA2, MA4, MA40, MA60, FA2, FA4, FA40, FA60",
+    "eventId": 110363,
+    "tier": "C",
+    "location": "Doncaster, Victoria, Australia",
+    "startDate": "2027-02-06",
+    "endDate": "2027-02-06"
+  },
+  {
+    "name": "Ruffey Rumble 2027 - MA1, MA3, MA50, FA1, FA3, FA50, MJ15",
+    "eventId": 110372,
+    "tier": "C",
+    "location": "Doncaster, Victoria, Australia",
+    "startDate": "2027-02-07",
     "endDate": "2027-02-07"
   },
   {
